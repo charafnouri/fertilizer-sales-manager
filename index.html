@@ -88,17 +88,10 @@ header,nav{width:100%}
   .search{max-width:100%;width:100%}
   .btn.small{padding:7px 12px;font-size:.85rem}
   .row-actions{gap:6px}
-  .table-wrap{overflow:visible}
-  table,tbody,tr,td{display:block;width:100%}
-  thead{display:none}
-  tbody tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;background:#fff}
-  tr.low-stock{background:var(--amberbg)}
-  td{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #eef2ee;font-size:.92rem;white-space:normal;overflow-wrap:break-word;text-align:end}
-  td:last-child{border-bottom:0}
-  td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.82rem;text-align:start;flex:0 0 42%}
-  td.money{white-space:normal}
-  td.empty{display:block;text-align:center}
-  td.empty::before{content:none}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border:1px solid var(--line);border-radius:10px}
+  table{width:max-content;min-width:100%;border-collapse:collapse}
+  th,td{padding:9px 10px;font-size:.88rem;white-space:nowrap}
+  td.money{white-space:nowrap}
 }
 #print-area{display:none}
 @media print{body>*{display:none!important}#print-area{display:block!important;color:#000;font-family:Arial,sans-serif;padding:24px}
