@@ -60,6 +60,9 @@ tr.low-stock td{background:var(--amberbg)}
 .pos{color:var(--green2);font-weight:700}.neg{color:var(--red);font-weight:700}
 footer{max-width:1200px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.88rem}
 html,body{max-width:100%;overflow-x:hidden}
+main,section,.two-col,.grid,.card,.table-wrap,form,.fields,.fields>*{min-width:0;max-width:100%}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+input,select,textarea{min-width:0;max-width:100%}
 header,nav{width:100%}
 @media(max-width:640px){
   header{padding:14px 12px 12px}
@@ -72,7 +75,10 @@ header,nav{width:100%}
   .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
   form .fields{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
   .stat .value{font-size:1.2rem}
-  th,td{padding:8px 7px;font-size:.88rem}
+  th,td{padding:8px 7px;font-size:.88rem;white-space:normal;overflow-wrap:anywhere}
+  td.money{white-space:nowrap}
+  form .fields{grid-template-columns:1fr 1fr}
+  .btn{max-width:100%}
   .tabs{padding:8px 6px}
   .tabs button{padding:8px 11px}
 }
@@ -484,7 +490,7 @@ function render(){
   document.getElementById("app-subtitle").textContent = L.subtitle;
   document.getElementById("trial-note").textContent = L.trialNote;
   document.getElementById("footer-note").textContent = L.footer;
-  if(needsStandardDemo){ loadDemoData(); save(); }
+  if(needsStandardDemo){ needsStandardDemo=false; loadDemoData(); save(); }
 document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang()));
   document.getElementById("tabs").innerHTML = TAB_IDS.map(id=>
     '<button type="button" role="tab" data-tab="'+id+'" class="'+(id===activeTab?"active":"")+'">'+esc(L.tabs[id])+"</button>").join("");
