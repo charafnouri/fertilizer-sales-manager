@@ -59,6 +59,23 @@ tr.low-stock td{background:var(--amberbg)}
 .money{font-variant-numeric:tabular-nums}
 .pos{color:var(--green2);font-weight:700}.neg{color:var(--red);font-weight:700}
 footer{max-width:1200px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.88rem}
+html,body{max-width:100%;overflow-x:hidden}
+header,nav{width:100%}
+@media(max-width:640px){
+  header{padding:14px 12px 12px}
+  .header-inner{flex-direction:column;align-items:stretch}
+  h1{font-size:1.2rem}
+  .lang-switch{align-self:flex-start;max-width:100%}
+  .lang-switch button{padding:7px 10px}
+  main{padding:12px 10px 40px}
+  .card{padding:12px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+  form .fields{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+  .stat .value{font-size:1.2rem}
+  th,td{padding:8px 7px;font-size:.88rem}
+  .tabs{padding:8px 6px}
+  .tabs button{padding:8px 11px}
+}
 #print-area{display:none}
 @media print{body>*{display:none!important}#print-area{display:block!important;color:#000;font-family:Arial,sans-serif;padding:24px}
 #print-area table{width:100%}#print-area th,#print-area td{border:1px solid #999;padding:8px}}
