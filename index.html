@@ -320,16 +320,16 @@ function customersPanel(){
     const bought = state.sales.filter(s=>s.customerId===c.id).reduce((a,s)=>a+saleTotal(s),0);
     const paid = bought - customerDebt(c.id);
     const rows = hist.length ? hist.map(h=>"<tr><td>"+esc(h.date)+"</td><td>"+esc(h.kind==="sale"?t("saleType"):t("paymentType"))+"</td><td>"+esc(h.desc)
-      +'</td><td class="money">'+(h.total?esc(fmt(h.total)):"—")+'</td><td class="money">'+esc(fmt(h.paid))+'</td><td class="money"><strong>'+esc(fmt(h.running))+"</strong></td>"
-      +'<td>'+(h.kind==="sale"?'<button type="button" class="btn small secondary" data-action="print-sale" data-id="'+esc(h.id)+'">'+esc(t("printInvoice"))+"</button>":"—")+"</td></tr>").join("")
-      : emptyRow(7,t("noHistory"));
+      +(h.kind==="sale"?'<br><button type="button" class="btn small secondary" style="margin-top:6px" data-action="print-sale" data-id="'+esc(h.id)+'">'+esc(t("printInvoice"))+"</button>":"")
+      +'</td><td class="money">'+(h.total?esc(fmt(h.total)):"—")+'</td><td class="money">'+esc(fmt(h.paid))+'</td><td class="money"><strong>'+esc(fmt(h.running))+"</strong></td></tr>").join("")
+      : emptyRow(6,t("noHistory"));
     return '<div class="card"><div class="detail-head"><h2>'+esc(t("customerFile"))+": "+esc(c.name)+'</h2><button type="button" class="btn small secondary" data-action="back-customers">'+esc(t("back"))+"</button></div>"
       + "<p>"+esc(c.phone||"")+(c.address?" — "+esc(c.address):"")+(c.notes?" — "+esc(c.notes):"")+"</p>"
       + '<div class="grid">'+statCard(t("totalBought"),bought)+statCard(t("totalPaid"),paid)+statCard(t("debt"),customerDebt(c.id))+"</div>"
       + '<div class="row-actions" style="margin-top:14px"><button type="button" class="btn small" data-action="pay-customer" data-id="'+esc(c.id)+'">'+esc(t("recordPayment"))+'</button>'
       + '<button type="button" class="btn small secondary" data-action="sell-customer" data-id="'+esc(c.id)+'">'+esc(t("newSaleFor"))+"</button></div>"
       + "<h3 style=\"margin-top:18px\">"+esc(t("history"))+"</h3>"
-      + table([t("date"),t("type"),t("description"),t("total"),t("paid"),t("runningDebt"),t("actions")],rows)
+      + table([t("date"),t("type"),t("description"),t("total"),t("paid"),t("runningDebt")],rows)
       + "</div>";
   }
   const rows = state.customers.length ? state.customers.map(c=>{
