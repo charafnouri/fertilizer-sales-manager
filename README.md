@@ -10,7 +10,7 @@ dinar (DZD/DA).
 
 This is a **trial version**. It is a single static page (`index.html`) with no
 server and no account. **All data is stored only in each visitor's own browser
-(`localStorage`)**. Each person who opens the link gets their own empty copy;
+(`localStorage`)**. Each person who opens the link first sees the same standard sample/demo data in their own copy;
 data is **not shared** between devices or people, and clearing the browser's
 site data erases it. Use the built-in **Export JSON** backup regularly; the
 file can be re-imported on any device.
@@ -32,7 +32,7 @@ required — that is intentionally out of scope for this trial.
 - Separate customer and supplier payments, expenses, and date-range reports.
 - JSON export/import backup, clearly labelled sample/demo data, and
   clear-all-data with confirmation.
-- Starts empty; responsive for phone and desktop.
+- Starts with standard sample/demo data on first visit (clear all data in Settings to start for real; it will not reload after clearing); responsive for phone and desktop.
 
 Formulas: customer debt = sales − payments on sales − later payments;
 supplier debt likewise for purchases; cash = opening cash + receipts −
