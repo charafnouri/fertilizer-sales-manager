@@ -46,9 +46,7 @@ Open `index.html` in any modern browser. No build step and no dependencies.
 
 ## Publish with GitHub Pages
 
-The included workflow (`.github/workflows/pages.yml`) deploys the repository
-root to GitHub Pages on every push to `main` (and can be run manually from the
-Actions tab). It uses `actions/configure-pages` with `enablement: true`, so
-Pages is enabled automatically on the first run. Once the workflow succeeds,
-the app is available at `https://<username>.github.io/<repository>/` and anyone
-with the link can open it without an account.
+GitHub Pages is enabled for this repository with **Deploy from a branch**
+(`main`, `/ (root)`), so every push to `main` republishes the app. It is live at
+https://charafnouri.github.io/fertilizer-sales-manager/ and anyone with the
+link can open it without an account.
