@@ -75,7 +75,7 @@ header,nav{width:100%}
   .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
   form .fields{grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
   .stat .value{font-size:1.2rem}
-  th,td{padding:8px 7px;font-size:.88rem;white-space:normal;overflow-wrap:anywhere}
+  th,td{padding:8px 7px;font-size:.88rem;white-space:normal;overflow-wrap:break-word}
   td.money{white-space:nowrap}
   form .fields{grid-template-columns:1fr 1fr}
   .btn{max-width:100%}
@@ -86,10 +86,19 @@ header,nav{width:100%}
   form .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
   .card{width:100%}
   .search{max-width:100%;width:100%}
-  table{width:100%;table-layout:fixed}
-  th,td{padding:7px 4px;font-size:.8rem}
-  .btn.small{padding:6px 7px;font-size:.78rem}
-  .row-actions{gap:4px}
+  .btn.small{padding:7px 12px;font-size:.85rem}
+  .row-actions{gap:6px}
+  .table-wrap{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;background:#fff}
+  tr.low-stock{background:var(--amberbg)}
+  td{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid #eef2ee;font-size:.92rem;white-space:normal;overflow-wrap:break-word;text-align:end}
+  td:last-child{border-bottom:0}
+  td::before{content:attr(data-label);font-weight:700;color:var(--muted);font-size:.82rem;text-align:start;flex:0 0 42%}
+  td.money{white-space:normal}
+  td.empty{display:block;text-align:center}
+  td.empty::before{content:none}
 }
 #print-area{display:none}
 @media print{body>*{display:none!important}#print-area{display:block!important;color:#000;font-family:Arial,sans-serif;padding:24px}
@@ -505,6 +514,12 @@ document.querySelectorAll(".lang-switch button").forEach(b=>b.classList.toggle("
     '<button type="button" role="tab" data-tab="'+id+'" class="'+(id===activeTab?"active":"")+'">'+esc(L.tabs[id])+"</button>").join("");
   document.getElementById("main").innerHTML = TAB_IDS.map(id=>
     '<section class="tab-panel'+(id===activeTab?" active":"")+'" id="panel-'+id+'">'+PANELS[id]()+"</section>").join("");
+  document.querySelectorAll("#main table").forEach(tbl=>{
+    const heads=[...tbl.querySelectorAll("thead th")].map(th=>th.textContent);
+    tbl.querySelectorAll("tbody tr").forEach(tr=>{
+      [...tr.children].forEach((td,i)=>{ if(heads[i]) td.dataset.label=heads[i]; });
+    });
+  });
   bindEvents();
 }
 function refresh(){ save(); render(); }
